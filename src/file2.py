@@ -6,11 +6,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, confusion_matrix
 import matplotlib.pyplot as plt
 import seaborn as sns
-
 import dagshub
-dagshub.init(repo_owner='vikashdasXXX', repo_name='YT-MLOPS-Experiments-with-MLFlow', mlflow=True)
-
-mlflow.set_tracking_uri("https://dagshub.com/vikashdas770/")
+# setup for dagshub
+dagshub.init(repo_owner='rahulhanotDTU', repo_name='mlflow_experiment', mlflow=True)
+mlflow.set_tracking_uri("https://dagshub.com/rahulhanotDTU/mlflow_experiment.mlflow")
 
 # Load Wine dataset
 wine = load_wine()
@@ -21,8 +20,9 @@ y = wine.target
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.10, random_state=42)
 
 # Define the params for RF model
-max_depth = 8
-n_estimators = 5
+max_depth = 12
+n_estimators = 10
+mlflow.autolog()
 
 # Mention your experiment below
 mlflow.set_experiment('YT-MLOPS-Exp2')
@@ -34,29 +34,29 @@ with mlflow.start_run():
     y_pred = rf.predict(X_test)
     accuracy = accuracy_score(y_test, y_pred)
 
-    mlflow.log_metric('accuracy', accuracy)
-    mlflow.log_param('max_depth', max_depth)
-    mlflow.log_param('n_estimators', n_estimators)
+    # mlflow.log_metric('accuracy', accuracy)
+    # mlflow.log_param('max_depth', max_depth)
+    # mlflow.log_param('n_estimators', n_estimators)
 
     # Creating a confusion matrix plot
     cm = confusion_matrix(y_test, y_pred)
-    plt.figure(figsize=(6,6))
-    sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=wine.target_names, yticklabels=wine.target_names)
-    plt.ylabel('Actual')
-    plt.xlabel('Predicted')
-    plt.title('Confusion Matrix')
+    # plt.figure(figsize=(6,6))
+    # sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=wine.target_names, yticklabels=wine.target_names)
+    # plt.ylabel('Actual')
+    # plt.xlabel('Predicted')
+    # plt.title('Confusion Matrix')
 
-    # save plot
-    plt.savefig("Confusion-matrix.png")
+    # # save plot
+    # plt.savefig("Confusion-matrix.png")
 
-    # log artifacts using mlflow
-    mlflow.log_artifact("Confusion-matrix.png")
+    # # log artifacts using mlflow
+    # mlflow.log_artifact("Confusion-matrix.png")
     mlflow.log_artifact(__file__)
 
     # tags
     mlflow.set_tags({"Author": 'Vikash', "Project": "Wine Classification"})
 
     # Log the model
-    mlflow.sklearn.log_model(rf, "Random-Forest-Model")
+    # mlflow.sklearn.log_model(rf, "Random-Forest-Model")
 
     print(accuracy)
